@@ -163,6 +163,18 @@ function updateOperationButtons() {
   }
 }
 
+// Smooth pulse when the result or explanation updates
+function animateOutput() {
+  let banner = document.querySelector(".result-banner");
+  let exp = document.getElementById("explanation");
+
+  banner.classList.remove("pop");
+  exp.classList.remove("fade-in");
+  void banner.offsetWidth; // Restarts CSS animation cleanly
+  banner.classList.add("pop");
+  exp.classList.add("fade-in");
+}
+
 // Main function: runs the ALU calculation and updates everything on the screen
 function calculateAndShow() {
   let maxVal = getMaxValue();      // 15 or 255
@@ -311,13 +323,14 @@ function calculateAndShow() {
 
   // 6. Update Explanation & Flags
   document.getElementById("explanation").textContent = explanation;
+  animateOutput();
 
   updateFlag("boxZ", "flagZ", zeroFlag);
   updateFlag("boxC", "flagC", carryFlag);
   updateFlag("boxS", "flagS", signFlag);
 }
 
-// Helper to turn a flag box ON (yellow) or OFF (gray)
+// Helper to turn a flag box ON or OFF
 function updateFlag(boxId, valueId, flagValue) {
   let box = document.getElementById(boxId);
   let val = document.getElementById(valueId);
